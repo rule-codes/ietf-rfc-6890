@@ -17,7 +17,7 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/rule-codes/ietf-rfc", branch: "main"),
         // `Coder` matches what swift-rfc-3986 asks for: a graph that names these two packages
-        // with different traits does not resolve (rule-codes/Issues#123).
+        // with different traits does not resolve (rule-codes/toolchain-issues#1).
         .package(url: "https://github.com/rule-codes/ietf-rfc-791", branch: "main", traits: ["Coder"]),
         .package(url: "https://github.com/rule-codes/ietf-rfc-4291", branch: "main", traits: ["Coder"]),
     ],
