@@ -12,7 +12,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "RFC 6890", targets: ["RFC 6890"])
+        .library(name: "IETF RFC 6890", targets: ["IETF RFC 6890"])
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/ietf-rfc", branch: "main"),
@@ -20,20 +20,22 @@ let package = Package(
         // with different traits does not resolve (rule-codes/toolchain-issues#1).
         .package(url: "https://github.com/rule-codes/ietf-rfc-791", branch: "main", traits: ["Coder"]),
         .package(url: "https://github.com/rule-codes/ietf-rfc-4291", branch: "main", traits: ["Coder"]),
+        .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
     ],
     targets: [
         .target(
-            name: "RFC 6890",
+            name: "IETF RFC 6890",
             dependencies: [
                 .product(name: "IETF RFC", package: "ietf-rfc"),
                 .product(name: "RFC 791", package: "ietf-rfc-791"),
                 .product(name: "RFC 4291", package: "ietf-rfc-4291"),
+                .product(name: "Cardinal", package: "cardinal"),
             ]
         ),
         .testTarget(
-            name: "RFC 6890 Tests",
+            name: "IETF RFC 6890 Tests",
             dependencies: [
-                .target(name: "RFC 6890")
+                .target(name: "IETF RFC 6890")
             ]
         ),
     ],

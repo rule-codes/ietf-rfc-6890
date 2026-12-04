@@ -1,6 +1,6 @@
 import Testing
 
-@testable import RFC_6890
+@testable import IETF_RFC_6890
 
 enum `IETF.RFC.6890 Tests` {}
 
@@ -13,11 +13,8 @@ extension `IETF.RFC.6890 Tests` {
     }
 }
 
-typealias V4 = IETF.RFC.`791`.IPv4.Address
-typealias V6 = IETF.RFC.`4291`.IPv6.Address
-
-func v4(_ string: String) throws -> V4 {
-    try V4(string)
+func v4(_ string: String) throws(IETF.RFC.`791`.IPv4.Address.Error) -> IETF.RFC.`791`.IPv4.Address {
+    try IETF.RFC.`791`.IPv4.Address(string)
 }
 
 func v6(
@@ -29,15 +26,15 @@ func v6(
     _ s5: UInt16 = 0,
     _ s6: UInt16 = 0,
     _ s7: UInt16 = 0
-) -> V6 {
-    V6(s0, s1, s2, s3, s4, s5, s6, s7)
+) -> IETF.RFC.`4291`.IPv6.Address {
+    IETF.RFC.`4291`.IPv6.Address(s0, s1, s2, s3, s4, s5, s6, s7)
 }
 
-func value(_ address: V6) -> UInt128 {
+func value(_ address: IETF.RFC.`4291`.IPv6.Address) -> UInt128 {
     IETF.RFC.`6890`.IPv6.Block.value(address)
 }
 
-func address(_ value: UInt128) -> V6 {
+func address(_ value: UInt128) -> IETF.RFC.`4291`.IPv6.Address {
     IETF.RFC.`6890`.IPv6.Block.address(value)
 }
 
@@ -55,14 +52,14 @@ extension `IETF.RFC.6890 Tests`.`RFC 6890 Tests`.Unit {
         for block in IETF.RFC.`6890`.IPv4.registry {
             let first = block.address.rawValue
             let last = block.last.rawValue
-            #expect(block.contains(V4(rawValue: first)), "\(block)")
-            #expect(block.contains(V4(rawValue: first + (last - first) / 2)), "\(block)")
-            #expect(block.contains(V4(rawValue: last)), "\(block)")
+            #expect(block.contains(IETF.RFC.`791`.IPv4.Address(rawValue: first)), "\(block)")
+            #expect(block.contains(IETF.RFC.`791`.IPv4.Address(rawValue: first + (last - first) / 2)), "\(block)")
+            #expect(block.contains(IETF.RFC.`791`.IPv4.Address(rawValue: last)), "\(block)")
             if first > 0 {
-                #expect(!block.contains(V4(rawValue: first - 1)), "\(block)")
+                #expect(!block.contains(IETF.RFC.`791`.IPv4.Address(rawValue: first - 1)), "\(block)")
             }
             if last < .max {
-                #expect(!block.contains(V4(rawValue: last + 1)), "\(block)")
+                #expect(!block.contains(IETF.RFC.`791`.IPv4.Address(rawValue: last + 1)), "\(block)")
             }
             #expect(IETF.RFC.`6890`.IPv4.block(containing: block.address) != nil)
             #expect(IETF.RFC.`6890`.IPv4.block(containing: block.last) != nil)
@@ -178,7 +175,7 @@ extension `IETF.RFC.6890 Tests`.`RFC 6890 Tests`.`Edge Case` {
     }
 
     // Inside and at both edges of each IPv6 block.
-    static let ipv6: [(V6, Bool)] = [
+    static let ipv6: [(IETF.RFC.`4291`.IPv6.Address, Bool)] = [
         (v6(0), false),
         (v6(0, 0, 0, 0, 0, 0, 0, 1), false),
         (v6(0, 0, 0, 0, 0, 0, 0, 2), true),
@@ -239,7 +236,7 @@ extension `IETF.RFC.6890 Tests`.`RFC 6890 Tests`.`Edge Case` {
     ]
 
     @Test(arguments: ipv6)
-    func `IPv6 global reachability`(_ entry: (V6, Bool)) {
+    func `IPv6 global reachability`(_ entry: (IETF.RFC.`4291`.IPv6.Address, Bool)) {
         #expect(IETF.RFC.`6890`.IPv6.isGloballyReachable(entry.0) == entry.1)
     }
 

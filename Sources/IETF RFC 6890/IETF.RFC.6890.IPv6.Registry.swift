@@ -1,3 +1,4 @@
+internal import Cardinal
 public import RFC_4291
 
 extension IETF.RFC.`6890`.IPv6 {
@@ -278,7 +279,7 @@ extension IETF.RFC.`6890`.IPv6 {
 
     private static func block(
         _ segments: (UInt16, UInt16, UInt16, UInt16, UInt16, UInt16, UInt16, UInt16),
-        _ length: Int,
+        _ length: Cardinal,
         _ name: String,
         _ reference: String,
         source: Bool,
