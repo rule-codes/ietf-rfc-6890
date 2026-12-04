@@ -10,7 +10,6 @@ extension IETF.RFC.`6890`.IPv6 {
     /// (`2001::/32`) and 6to4 (`2002::/16`) have no globally reachable
     /// value. The terminated `2001:10::/28` entry is left out.
     public static let registry: [Block] = [
-        // ::1/128
         block(
             (0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0001),
             128,
@@ -22,7 +21,6 @@ extension IETF.RFC.`6890`.IPv6 {
             globallyReachable: false,
             reservedByProtocol: true
         ),
-        // ::/128
         block(
             (0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000),
             128,
@@ -34,7 +32,6 @@ extension IETF.RFC.`6890`.IPv6 {
             globallyReachable: false,
             reservedByProtocol: true
         ),
-        // ::ffff:0:0/96
         block(
             (0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0xFFFF, 0x0000, 0x0000),
             96,
@@ -46,7 +43,6 @@ extension IETF.RFC.`6890`.IPv6 {
             globallyReachable: false,
             reservedByProtocol: true
         ),
-        // 64:ff9b::/96
         block(
             (0x0064, 0xFF9B, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000),
             96,
@@ -58,7 +54,6 @@ extension IETF.RFC.`6890`.IPv6 {
             globallyReachable: true,
             reservedByProtocol: false
         ),
-        // 64:ff9b:1::/48
         block(
             (0x0064, 0xFF9B, 0x0001, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000),
             48,
@@ -70,7 +65,6 @@ extension IETF.RFC.`6890`.IPv6 {
             globallyReachable: false,
             reservedByProtocol: false
         ),
-        // 100::/64
         block(
             (0x0100, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000),
             64,
@@ -82,7 +76,6 @@ extension IETF.RFC.`6890`.IPv6 {
             globallyReachable: false,
             reservedByProtocol: false
         ),
-        // 100:0:0:1::/64
         block(
             (0x0100, 0x0000, 0x0000, 0x0001, 0x0000, 0x0000, 0x0000, 0x0000),
             64,
@@ -94,7 +87,6 @@ extension IETF.RFC.`6890`.IPv6 {
             globallyReachable: false,
             reservedByProtocol: false
         ),
-        // 2001::/23
         block(
             (0x2001, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000),
             23,
@@ -106,7 +98,6 @@ extension IETF.RFC.`6890`.IPv6 {
             globallyReachable: false,
             reservedByProtocol: false
         ),
-        // 2001::/32
         block(
             (0x2001, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000),
             32,
@@ -118,7 +109,6 @@ extension IETF.RFC.`6890`.IPv6 {
             globallyReachable: nil,
             reservedByProtocol: false
         ),
-        // 2001:1::1/128
         block(
             (0x2001, 0x0001, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0001),
             128,
@@ -130,7 +120,6 @@ extension IETF.RFC.`6890`.IPv6 {
             globallyReachable: true,
             reservedByProtocol: false
         ),
-        // 2001:1::2/128
         block(
             (0x2001, 0x0001, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0002),
             128,
@@ -142,7 +131,6 @@ extension IETF.RFC.`6890`.IPv6 {
             globallyReachable: true,
             reservedByProtocol: false
         ),
-        // 2001:1::3/128
         block(
             (0x2001, 0x0001, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0003),
             128,
@@ -154,7 +142,6 @@ extension IETF.RFC.`6890`.IPv6 {
             globallyReachable: true,
             reservedByProtocol: false
         ),
-        // 2001:2::/48
         block(
             (0x2001, 0x0002, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000),
             48,
@@ -166,7 +153,6 @@ extension IETF.RFC.`6890`.IPv6 {
             globallyReachable: false,
             reservedByProtocol: false
         ),
-        // 2001:3::/32
         block(
             (0x2001, 0x0003, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000),
             32,
@@ -178,7 +164,6 @@ extension IETF.RFC.`6890`.IPv6 {
             globallyReachable: true,
             reservedByProtocol: false
         ),
-        // 2001:4:112::/48
         block(
             (0x2001, 0x0004, 0x0112, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000),
             48,
@@ -190,7 +175,6 @@ extension IETF.RFC.`6890`.IPv6 {
             globallyReachable: true,
             reservedByProtocol: false
         ),
-        // 2001:20::/28
         block(
             (0x2001, 0x0020, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000),
             28,
@@ -202,7 +186,6 @@ extension IETF.RFC.`6890`.IPv6 {
             globallyReachable: true,
             reservedByProtocol: false
         ),
-        // 2001:30::/28
         block(
             (0x2001, 0x0030, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000),
             28,
@@ -214,7 +197,6 @@ extension IETF.RFC.`6890`.IPv6 {
             globallyReachable: true,
             reservedByProtocol: false
         ),
-        // 2001:db8::/32
         block(
             (0x2001, 0x0DB8, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000),
             32,
@@ -226,7 +208,6 @@ extension IETF.RFC.`6890`.IPv6 {
             globallyReachable: false,
             reservedByProtocol: false
         ),
-        // 2002::/16
         block(
             (0x2002, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000),
             16,
@@ -238,7 +219,6 @@ extension IETF.RFC.`6890`.IPv6 {
             globallyReachable: nil,
             reservedByProtocol: false
         ),
-        // 2620:4f:8000::/48
         block(
             (0x2620, 0x004F, 0x8000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000),
             48,
@@ -250,7 +230,6 @@ extension IETF.RFC.`6890`.IPv6 {
             globallyReachable: true,
             reservedByProtocol: false
         ),
-        // 3fff::/20
         block(
             (0x3FFF, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000),
             20,
@@ -262,7 +241,6 @@ extension IETF.RFC.`6890`.IPv6 {
             globallyReachable: false,
             reservedByProtocol: false
         ),
-        // 5f00::/16
         block(
             (0x5F00, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000),
             16,
@@ -274,7 +252,6 @@ extension IETF.RFC.`6890`.IPv6 {
             globallyReachable: false,
             reservedByProtocol: false
         ),
-        // fc00::/7
         block(
             (0xFC00, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000),
             7,
@@ -286,7 +263,6 @@ extension IETF.RFC.`6890`.IPv6 {
             globallyReachable: false,
             reservedByProtocol: false
         ),
-        // fe80::/10
         block(
             (0xFE80, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000),
             10,

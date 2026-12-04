@@ -10,7 +10,6 @@ extension IETF.RFC.`6890`.IPv4 {
     /// `192.0.0.0/24` override it. The terminated `192.88.99.0/24` entry is
     /// left out.
     public static let registry: [Block] = [
-        // 0.0.0.0/8
         block(
             0x0000_0000,
             8,
@@ -22,7 +21,6 @@ extension IETF.RFC.`6890`.IPv4 {
             globallyReachable: false,
             reservedByProtocol: true
         ),
-        // 0.0.0.0/32
         block(
             0x0000_0000,
             32,
@@ -34,7 +32,6 @@ extension IETF.RFC.`6890`.IPv4 {
             globallyReachable: false,
             reservedByProtocol: true
         ),
-        // 10.0.0.0/8
         block(
             0x0A00_0000,
             8,
@@ -46,7 +43,6 @@ extension IETF.RFC.`6890`.IPv4 {
             globallyReachable: false,
             reservedByProtocol: false
         ),
-        // 100.64.0.0/10
         block(
             0x6440_0000,
             10,
@@ -58,7 +54,6 @@ extension IETF.RFC.`6890`.IPv4 {
             globallyReachable: false,
             reservedByProtocol: false
         ),
-        // 127.0.0.0/8
         block(
             0x7F00_0000,
             8,
@@ -70,7 +65,6 @@ extension IETF.RFC.`6890`.IPv4 {
             globallyReachable: false,
             reservedByProtocol: true
         ),
-        // 169.254.0.0/16
         block(
             0xA9FE_0000,
             16,
@@ -82,7 +76,6 @@ extension IETF.RFC.`6890`.IPv4 {
             globallyReachable: false,
             reservedByProtocol: true
         ),
-        // 172.16.0.0/12
         block(
             0xAC10_0000,
             12,
@@ -94,7 +87,6 @@ extension IETF.RFC.`6890`.IPv4 {
             globallyReachable: false,
             reservedByProtocol: false
         ),
-        // 192.0.0.0/24
         block(
             0xC000_0000,
             24,
@@ -106,7 +98,6 @@ extension IETF.RFC.`6890`.IPv4 {
             globallyReachable: false,
             reservedByProtocol: false
         ),
-        // 192.0.0.0/29
         block(
             0xC000_0000,
             29,
@@ -118,7 +109,6 @@ extension IETF.RFC.`6890`.IPv4 {
             globallyReachable: false,
             reservedByProtocol: false
         ),
-        // 192.0.0.8/32
         block(
             0xC000_0008,
             32,
@@ -130,7 +120,6 @@ extension IETF.RFC.`6890`.IPv4 {
             globallyReachable: false,
             reservedByProtocol: false
         ),
-        // 192.0.0.9/32
         block(
             0xC000_0009,
             32,
@@ -142,7 +131,6 @@ extension IETF.RFC.`6890`.IPv4 {
             globallyReachable: true,
             reservedByProtocol: false
         ),
-        // 192.0.0.10/32
         block(
             0xC000_000A,
             32,
@@ -154,7 +142,6 @@ extension IETF.RFC.`6890`.IPv4 {
             globallyReachable: true,
             reservedByProtocol: false
         ),
-        // 192.0.0.170/32
         block(
             0xC000_00AA,
             32,
@@ -166,7 +153,6 @@ extension IETF.RFC.`6890`.IPv4 {
             globallyReachable: false,
             reservedByProtocol: true
         ),
-        // 192.0.0.171/32
         block(
             0xC000_00AB,
             32,
@@ -178,7 +164,6 @@ extension IETF.RFC.`6890`.IPv4 {
             globallyReachable: false,
             reservedByProtocol: true
         ),
-        // 192.0.2.0/24
         block(
             0xC000_0200,
             24,
@@ -190,7 +175,6 @@ extension IETF.RFC.`6890`.IPv4 {
             globallyReachable: false,
             reservedByProtocol: false
         ),
-        // 192.31.196.0/24
         block(
             0xC01F_C400,
             24,
@@ -202,7 +186,6 @@ extension IETF.RFC.`6890`.IPv4 {
             globallyReachable: true,
             reservedByProtocol: false
         ),
-        // 192.52.193.0/24
         block(
             0xC034_C100,
             24,
@@ -214,7 +197,6 @@ extension IETF.RFC.`6890`.IPv4 {
             globallyReachable: true,
             reservedByProtocol: false
         ),
-        // 192.88.99.2/32
         block(
             0xC058_6302,
             32,
@@ -226,7 +208,6 @@ extension IETF.RFC.`6890`.IPv4 {
             globallyReachable: false,
             reservedByProtocol: false
         ),
-        // 192.168.0.0/16
         block(
             0xC0A8_0000,
             16,
@@ -238,7 +219,6 @@ extension IETF.RFC.`6890`.IPv4 {
             globallyReachable: false,
             reservedByProtocol: false
         ),
-        // 192.175.48.0/24
         block(
             0xC0AF_3000,
             24,
@@ -250,7 +230,6 @@ extension IETF.RFC.`6890`.IPv4 {
             globallyReachable: true,
             reservedByProtocol: false
         ),
-        // 198.18.0.0/15
         block(
             0xC612_0000,
             15,
@@ -262,7 +241,6 @@ extension IETF.RFC.`6890`.IPv4 {
             globallyReachable: false,
             reservedByProtocol: false
         ),
-        // 198.51.100.0/24
         block(
             0xC633_6400,
             24,
@@ -274,7 +252,6 @@ extension IETF.RFC.`6890`.IPv4 {
             globallyReachable: false,
             reservedByProtocol: false
         ),
-        // 203.0.113.0/24
         block(
             0xCB00_7100,
             24,
@@ -286,7 +263,6 @@ extension IETF.RFC.`6890`.IPv4 {
             globallyReachable: false,
             reservedByProtocol: false
         ),
-        // 240.0.0.0/4
         block(
             0xF000_0000,
             4,
@@ -298,7 +274,6 @@ extension IETF.RFC.`6890`.IPv4 {
             globallyReachable: false,
             reservedByProtocol: true
         ),
-        // 255.255.255.255/32
         block(
             0xFFFF_FFFF,
             32,
