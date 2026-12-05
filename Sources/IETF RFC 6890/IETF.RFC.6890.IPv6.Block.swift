@@ -1,5 +1,5 @@
 public import Cardinal
-public import RFC_4291
+public import IETF_RFC_4291
 
 extension IETF.RFC.`6890`.IPv6 {
 

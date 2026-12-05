@@ -1,5 +1,5 @@
 public import Cardinal
-public import RFC_791
+public import IETF_RFC_791
 
 extension IETF.RFC.`6890`.IPv4 {
 
