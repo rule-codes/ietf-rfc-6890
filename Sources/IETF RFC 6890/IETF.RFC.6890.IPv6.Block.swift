@@ -3,19 +3,14 @@ public import IETF_RFC_4291
 
 extension IETF.RFC.`6890`.IPv6 {
 
-    /// One entry of the IPv6 Special-Purpose Address Registry.
-    public struct Block: Hashable, Sendable {
+    @frozen public struct Block: Hashable, Sendable {
 
-        /// The first address of the block.
         public let address: IETF.RFC.`4291`.IPv6.Address
 
-        /// The prefix length, 0 to 128.
         public let length: Int
 
-        /// The name the registry gives the block.
         public let name: String
 
-        /// The documents the registry cites for the block.
         public let reference: String
 
         public let attributes: IETF.RFC.`6890`.Attributes
@@ -97,12 +92,10 @@ extension IETF.RFC.`6890`.IPv6.Block {
         )
     }
 
-    /// Whether the address is inside the block.
     public func contains(_ address: IETF.RFC.`4291`.IPv6.Address) -> Bool {
         Self.value(address) & Self.mask(length) == Self.value(self.address)
     }
 
-    /// The last address of the block.
     public var last: IETF.RFC.`4291`.IPv6.Address {
         Self.address(Self.value(address) | ~Self.mask(length))
     }

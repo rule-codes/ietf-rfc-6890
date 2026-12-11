@@ -3,13 +3,6 @@ public import IETF_RFC_4291
 
 extension IETF.RFC.`6890`.IPv6 {
 
-    /// The registry, in the order IANA lists it.
-    ///
-    /// It matches the IANA registry as of ``IETF/RFC/6890/registryDate``.
-    /// The registry's footnotes are kept: `2001::/23` has every attribute
-    /// false, and more specific blocks inside it override it. Teredo
-    /// (`2001::/32`) and 6to4 (`2002::/16`) have no globally reachable
-    /// value. The terminated `2001:10::/28` entry is left out.
     public static let registry: [Block] = [
         block(
             (0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0001),

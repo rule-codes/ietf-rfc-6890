@@ -3,24 +3,18 @@ public import IETF_RFC_791
 
 extension IETF.RFC.`6890`.IPv4 {
 
-    /// One entry of the IPv4 Special-Purpose Address Registry.
-    public struct Block: Hashable, Sendable {
+    @frozen public struct Block: Hashable, Sendable {
 
-        /// The first address of the block.
         public let address: IETF.RFC.`791`.IPv4.Address
 
-        /// The prefix length, 0 to 32.
         public let length: Int
 
-        /// The name the registry gives the block.
         public let name: String
 
-        /// The documents the registry cites for the block.
         public let reference: String
 
         public let attributes: IETF.RFC.`6890`.Attributes
 
-        /// The last address of the block.
         public let last: IETF.RFC.`791`.IPv4.Address
 
         public init(
@@ -80,7 +74,6 @@ extension IETF.RFC.`6890`.IPv4.Block {
         length == 0 ? 0 : UInt32.max << UInt32(32 - length)
     }
 
-    /// Whether the address is inside the block.
     public func contains(_ address: IETF.RFC.`791`.IPv4.Address) -> Bool {
         (self.address...last).contains(address)
     }

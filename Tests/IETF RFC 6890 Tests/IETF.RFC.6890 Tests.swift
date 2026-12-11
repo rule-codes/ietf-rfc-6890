@@ -120,8 +120,6 @@ extension `IETF.RFC.6890 Tests`.`RFC 6890 Tests`.Unit {
 
 extension `IETF.RFC.6890 Tests`.`RFC 6890 Tests`.`Edge Case` {
 
-    // Inside and at both edges of each IPv4 block, with the answer the most
-    // specific block gives.
     static let ipv4: [(String, Bool)] = [
         ("0.0.0.0", false), ("0.1.2.3", false), ("0.255.255.255", false),
         ("1.0.0.0", true),
@@ -174,7 +172,6 @@ extension `IETF.RFC.6890 Tests`.`RFC 6890 Tests`.`Edge Case` {
         #expect(IETF.RFC.`6890`.IPv4.isGloballyReachable(try v4(entry.0)) == entry.1)
     }
 
-    // Inside and at both edges of each IPv6 block.
     static let ipv6: [(IETF.RFC.`4291`.IPv6.Address, Bool)] = [
         (v6(0), false),
         (v6(0, 0, 0, 0, 0, 0, 0, 1), false),
@@ -242,7 +239,6 @@ extension `IETF.RFC.6890 Tests`.`RFC 6890 Tests`.`Edge Case` {
 
     @Test
     func `IPv4-mapped IPv6 addresses are never globally reachable`() {
-        // ::ffff:10.0.0.1, ::ffff:127.0.0.1, ::ffff:8.8.8.8, ::ffff:1.1.1.1
         for (high, low) in [(0x0A00, 0x0001), (0x7F00, 0x0001), (0x0808, 0x0808), (0x0101, 0x0101)]
             as [(UInt16, UInt16)]
         {
@@ -262,7 +258,6 @@ extension `IETF.RFC.6890 Tests`.`RFC 6890 Tests`.Integration {
             #expect(IETF.RFC.`6890`.IPv4.isGloballyReachable(address), "\(string)")
             #expect(IETF.RFC.`6890`.IPv4.block(containing: address) == nil, "\(string)")
         }
-        // 2001:4860:4860::8888, 2606:4700:4700::1111, 2a00:1450:4001::200e
         for address in [
             v6(0x2001, 0x4860, 0x4860, 0, 0, 0, 0, 0x8888),
             v6(0x2606, 0x4700, 0x4700, 0, 0, 0, 0, 0x1111),

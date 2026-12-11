@@ -3,13 +3,6 @@ public import IETF_RFC_791
 
 extension IETF.RFC.`6890`.IPv4 {
 
-    /// The registry, in the order IANA lists it.
-    ///
-    /// It matches the IANA registry as of ``IETF/RFC/6890/registryDate``.
-    /// The registry's footnotes are kept: `127.0.0.0/8` and `192.0.0.0/24`
-    /// have every attribute false, and more specific blocks inside
-    /// `192.0.0.0/24` override it. The terminated `192.88.99.0/24` entry is
-    /// left out.
     public static let registry: [Block] = [
         block(
             0x0000_0000,
