@@ -37,32 +37,6 @@ extension IETF.RFC.`6890`.IPv6 {
 
 extension IETF.RFC.`6890`.IPv6.Block {
 
-    @_disfavoredOverload
-    @available(
-        *,
-        deprecated,
-        message: "rewrite: Block.init(address: $0, length: Cardinal(UInt(clamping: $1)), name: $2, reference: $3, attributes: $4)"
-    )
-    public init(
-        address: IETF.RFC.`4291`.IPv6.Address,
-        length: some BinaryInteger,
-        name: String,
-        reference: String,
-        attributes: IETF.RFC.`6890`.Attributes
-    ) {
-        precondition(length >= 0, "An IPv6 prefix length is 0 to 128")
-        self.init(
-            address: address,
-            length: Cardinal(UInt(clamping: length)),
-            name: name,
-            reference: reference,
-            attributes: attributes
-        )
-    }
-}
-
-extension IETF.RFC.`6890`.IPv6.Block {
-
     static func mask(_ length: Int) -> UInt128 {
         length == 0 ? 0 : UInt128.max << UInt128(128 - length)
     }

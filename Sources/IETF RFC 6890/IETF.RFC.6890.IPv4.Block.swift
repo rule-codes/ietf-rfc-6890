@@ -44,32 +44,6 @@ extension IETF.RFC.`6890`.IPv4 {
 
 extension IETF.RFC.`6890`.IPv4.Block {
 
-    @_disfavoredOverload
-    @available(
-        *,
-        deprecated,
-        message: "rewrite: Block.init(address: $0, length: Cardinal(UInt(clamping: $1)), name: $2, reference: $3, attributes: $4)"
-    )
-    public init(
-        address: IETF.RFC.`791`.IPv4.Address,
-        length: some BinaryInteger,
-        name: String,
-        reference: String,
-        attributes: IETF.RFC.`6890`.Attributes
-    ) {
-        precondition(length >= 0, "An IPv4 prefix length is 0 to 32")
-        self.init(
-            address: address,
-            length: Cardinal(UInt(clamping: length)),
-            name: name,
-            reference: reference,
-            attributes: attributes
-        )
-    }
-}
-
-extension IETF.RFC.`6890`.IPv4.Block {
-
     static func mask(_ length: Int) -> UInt32 {
         length == 0 ? 0 : UInt32.max << UInt32(32 - length)
     }
