@@ -2,7 +2,7 @@ public import IETF_RFC_4291
 
 extension IETF.RFC.`6890`.IPv6 {
 
-    @frozen public struct Block: Hashable, Sendable {
+    @frozen public struct Block: Hashable {
 
         public let address: IETF.RFC.`4291`.IPv6.Address
 

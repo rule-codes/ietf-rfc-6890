@@ -2,7 +2,7 @@ public import IETF_RFC_791
 
 extension IETF.RFC.`6890`.IPv4 {
 
-    @frozen public struct Block: Hashable, Sendable {
+    @frozen public struct Block: Hashable {
 
         public let address: IETF.RFC.`791`.IPv4.Address
 

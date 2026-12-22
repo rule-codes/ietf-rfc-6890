@@ -1,6 +1,6 @@
 extension IETF.RFC.`6890` {
 
-    @frozen public struct Attributes: Hashable, Sendable {
+    @frozen public struct Attributes: Hashable {
 
         public let source: Bool
 
