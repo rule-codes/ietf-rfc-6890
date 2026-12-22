@@ -1,4 +1,3 @@
-internal import Cardinal
 public import IETF_RFC_791
 
 extension IETF.RFC.`6890`.IPv4 {
@@ -283,7 +282,7 @@ extension IETF.RFC.`6890`.IPv4 {
 
     private static func block(
         _ rawValue: UInt32,
-        _ length: Cardinal,
+        _ length: Int,
         _ name: String,
         _ reference: String,
         source: Bool,

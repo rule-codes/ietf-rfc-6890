@@ -22,6 +22,6 @@ extension IETF.RFC.`6890`.IPv6 {
         _ address: IETF.RFC.`4291`.IPv6.Address
     ) -> Bool {
         guard let block = block(containing: address) else { return true }
-        return block.attributes.globallyReachable ?? false
+        return block.attributes.globallyReachable == true
     }
 }

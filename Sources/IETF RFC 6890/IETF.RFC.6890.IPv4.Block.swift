@@ -1,4 +1,3 @@
-public import Cardinal
 public import IETF_RFC_791
 
 extension IETF.RFC.`6890`.IPv4 {
@@ -17,17 +16,13 @@ extension IETF.RFC.`6890`.IPv4 {
 
         public let last: IETF.RFC.`791`.IPv4.Address
 
-        public init(
+        init(
             address: IETF.RFC.`791`.IPv4.Address,
-            length: Cardinal,
+            length: Int,
             name: String,
             reference: String,
             attributes: IETF.RFC.`6890`.Attributes
         ) {
-            guard let length = Int(exactly: length) else {
-                preconditionFailure("An IPv4 prefix length is 0 to 32")
-            }
-            precondition((0...32).contains(length), "An IPv4 prefix length is 0 to 32")
             self.address = IETF.RFC.`791`.IPv4.Address(
                 rawValue: address.rawValue & Self.mask(length)
             )

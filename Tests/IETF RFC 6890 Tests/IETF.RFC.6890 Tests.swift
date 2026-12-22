@@ -272,7 +272,7 @@ extension `IETF.RFC.6890 Tests`.`RFC 6890 Tests`.Integration {
     func `Blocks normalise their address to the prefix`() throws {
         let block = IETF.RFC.`6890`.IPv4.Block(
             address: try v4("10.1.2.3"),
-            length: Cardinal(8),
+            length: 8,
             name: "Private-Use",
             reference: "RFC 1918",
             attributes: IETF.RFC.`6890`.Attributes(

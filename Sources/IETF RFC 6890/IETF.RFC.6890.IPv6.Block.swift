@@ -1,4 +1,3 @@
-public import Cardinal
 public import IETF_RFC_4291
 
 extension IETF.RFC.`6890`.IPv6 {
@@ -15,17 +14,13 @@ extension IETF.RFC.`6890`.IPv6 {
 
         public let attributes: IETF.RFC.`6890`.Attributes
 
-        public init(
+        init(
             address: IETF.RFC.`4291`.IPv6.Address,
-            length: Cardinal,
+            length: Int,
             name: String,
             reference: String,
             attributes: IETF.RFC.`6890`.Attributes
         ) {
-            guard let length = Int(exactly: length) else {
-                preconditionFailure("An IPv6 prefix length is 0 to 128")
-            }
-            precondition((0...128).contains(length), "An IPv6 prefix length is 0 to 128")
             self.address = Self.address(Self.value(address) & Self.mask(length))
             self.length = length
             self.name = name
