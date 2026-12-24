@@ -1,5 +1,8 @@
+import Product_Macro
+
 extension IETF.RFC.`6890` {
 
+    @Memberwise
     @frozen public struct Attributes: Hashable {
 
         public let source: Bool
@@ -11,19 +14,5 @@ extension IETF.RFC.`6890` {
         public let globallyReachable: Bool?
 
         public let reservedByProtocol: Bool
-
-        public init(
-            source: Bool,
-            destination: Bool,
-            forwardable: Bool,
-            globallyReachable: Bool?,
-            reservedByProtocol: Bool
-        ) {
-            self.source = source
-            self.destination = destination
-            self.forwardable = forwardable
-            self.globallyReachable = globallyReachable
-            self.reservedByProtocol = reservedByProtocol
-        }
     }
 }
