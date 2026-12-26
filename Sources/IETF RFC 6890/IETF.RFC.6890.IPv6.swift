@@ -2,7 +2,7 @@ public import IETF_RFC_4291
 
 extension IETF.RFC.`6890` {
 
-    @frozen public enum IPv6 {}
+    public enum IPv6 {}
 }
 
 extension IETF.RFC.`6890`.IPv6 {

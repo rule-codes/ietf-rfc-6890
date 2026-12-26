@@ -2,7 +2,7 @@ public import IETF_RFC_791
 
 extension IETF.RFC.`6890` {
 
-    @frozen public enum IPv4 {}
+    public enum IPv4 {}
 }
 
 extension IETF.RFC.`6890`.IPv4 {
