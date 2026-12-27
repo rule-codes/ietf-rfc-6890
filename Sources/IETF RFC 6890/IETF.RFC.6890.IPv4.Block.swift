@@ -40,11 +40,11 @@ extension IETF.RFC.`6890`.IPv4 {
 extension IETF.RFC.`6890`.IPv4.Block {
 
     static func mask(_ length: Int) -> UInt32 {
-        length == 0 ? 0 : UInt32.max << UInt32(32 - length)
+        ~(UInt32.max >> length)
     }
 
     public func contains(_ address: IETF.RFC.`791`.IPv4.Address) -> Bool {
-        (self.address...last).contains(address)
+        self.address <= address && address <= last
     }
 }
 

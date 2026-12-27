@@ -33,7 +33,7 @@ extension IETF.RFC.`6890`.IPv6 {
 extension IETF.RFC.`6890`.IPv6.Block {
 
     static func mask(_ length: Int) -> UInt128 {
-        length == 0 ? 0 : UInt128.max << UInt128(128 - length)
+        ~(UInt128.max >> length)
     }
 
     static func value(_ address: IETF.RFC.`4291`.IPv6.Address) -> UInt128 {
@@ -46,18 +46,18 @@ extension IETF.RFC.`6890`.IPv6.Block {
     }
 
     static func address(_ value: UInt128) -> IETF.RFC.`4291`.IPv6.Address {
-        func segment(_ index: Int) -> UInt16 {
-            UInt16(truncatingIfNeeded: value >> UInt128(16 * (7 - index)))
+        func segment(from shift: Int) -> UInt16 {
+            UInt16(truncatingIfNeeded: value >> shift)
         }
         return IETF.RFC.`4291`.IPv6.Address(
-            segment(0),
-            segment(1),
-            segment(2),
-            segment(3),
-            segment(4),
-            segment(5),
-            segment(6),
-            segment(7)
+            segment(from: 112),
+            segment(from: 96),
+            segment(from: 80),
+            segment(from: 64),
+            segment(from: 48),
+            segment(from: 32),
+            segment(from: 16),
+            segment(from: 0)
         )
     }
 

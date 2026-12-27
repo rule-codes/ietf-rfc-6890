@@ -10,12 +10,7 @@ extension IETF.RFC.`6890`.IPv4 {
     public static func block(
         containing address: IETF.RFC.`791`.IPv4.Address
     ) -> Block? {
-        var best: Block?
-        for block in registry where block.contains(address) {
-            if let current = best, current.length >= block.length { continue }
-            best = block
-        }
-        return best
+        registry.last { $0.contains(address) }
     }
 
     public static func isGloballyReachable(

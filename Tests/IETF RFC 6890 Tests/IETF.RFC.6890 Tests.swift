@@ -86,6 +86,31 @@ extension `IETF.RFC.6890 Tests`.`RFC 6890 Tests`.Unit {
     }
 
     @Test
+    func `The registries list a block after every block that holds it`() {
+        let ipv4 = IETF.RFC.`6890`.IPv4.registry
+        for (index, block) in ipv4.enumerated() {
+            for later in ipv4[(index + 1)...] {
+                #expect(!later.contains(block.address) || later.length > block.length, "\(block), \(later)")
+            }
+        }
+        let ipv6 = IETF.RFC.`6890`.IPv6.registry
+        for (index, block) in ipv6.enumerated() {
+            for later in ipv6[(index + 1)...] {
+                #expect(!later.contains(block.address) || later.length > block.length, "\(block.name), \(later.name)")
+            }
+        }
+    }
+
+    @Test
+    func `A nested block is found instead of the block that holds it`() throws {
+        #expect(IETF.RFC.`6890`.IPv4.block(containing: try v4("0.0.0.0"))?.length == 32)
+        #expect(IETF.RFC.`6890`.IPv4.block(containing: try v4("0.0.0.1"))?.length == 8)
+        #expect(IETF.RFC.`6890`.IPv4.block(containing: try v4("192.0.0.9"))?.length == 32)
+        #expect(IETF.RFC.`6890`.IPv6.block(containing: v6(0x2001, 1, 0, 0, 0, 0, 0, 1))?.length == 128)
+        #expect(IETF.RFC.`6890`.IPv6.block(containing: v6(0x2001, 1))?.length == 23)
+    }
+
+    @Test
     func `Attributes follow the registry`() throws {
         let loopback = try #require(IETF.RFC.`6890`.IPv4.block(containing: try v4("127.0.0.1")))
         #expect(loopback.name == "Loopback")
@@ -119,6 +144,25 @@ extension `IETF.RFC.6890 Tests`.`RFC 6890 Tests`.Unit {
 }
 
 extension `IETF.RFC.6890 Tests`.`RFC 6890 Tests`.`Edge Case` {
+
+    @Test
+    func `A mask sets the leading bits for every prefix length`() {
+        #expect(IETF.RFC.`6890`.IPv4.Block.mask(0) == 0)
+        for length in 1...32 {
+            #expect(IETF.RFC.`6890`.IPv4.Block.mask(length) == UInt32.max << UInt32(32 - length))
+        }
+        #expect(IETF.RFC.`6890`.IPv6.Block.mask(0) == 0)
+        for length in 1...128 {
+            #expect(IETF.RFC.`6890`.IPv6.Block.mask(length) == UInt128.max << UInt128(128 - length))
+        }
+    }
+
+    @Test
+    func `An IPv6 address keeps the order of its segments through its value`() {
+        let segments = v6(0x0123, 0x4567, 0x89AB, 0xCDEF, 0xFEDC, 0xBA98, 0x7654, 0x3210)
+        #expect(value(segments) == 0x0123_4567_89AB_CDEF_FEDC_BA98_7654_3210)
+        #expect(address(0x0123_4567_89AB_CDEF_FEDC_BA98_7654_3210) == segments)
+    }
 
     static let ipv4: [(String, Bool)] = [
         ("0.0.0.0", false), ("0.1.2.3", false), ("0.255.255.255", false),
